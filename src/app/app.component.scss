@@ -1,0 +1,30 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+
+  .main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    width: calc(100vw - var(--sidebar-width));
+
+    .content-area {
+      flex: 1;
+      margin-top: var(--navbar-height);
+      margin-bottom: var(--footer-height);
+      overflow-y: auto;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    .main-content {
+      margin-left: 0;
+    }
+  }
+}

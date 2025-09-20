@@ -1,0 +1,81 @@
+<nav class="navbar">
+  <div class="navbar-content">
+    <div class="navbar-left">
+      <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text"
+               [(ngModel)]="searchQuery"
+               placeholder="Search employees, departments, or documents..."
+               class="search-input">
+        <kbd class="search-shortcut">⌘K</kbd>
+      </div>
+    </div>
+    <div class="navbar-center"></div>
+    <div class="navbar-right">
+      <div class="notification-wrapper">
+        <button class="nav-icon-btn notification-btn" (click)="toggleNotifications()">
+          <i class="fas fa-bell"></i>
+          <span class="badge" *ngIf="unreadCount > 0">{{unreadCount}}</span>
+        </button>
+
+        <div class="dropdown-menu notification-dropdown" [class.show]="showNotifications">
+          <div class="dropdown-header">
+            <h6>Notifications</h6>
+            <button class="mark-read-btn" (click)="markAllAsRead()">Mark all as read</button>
+          </div>
+          <div class="notification-list">
+            <div class="notification-item" *ngFor="let notification of notifications"
+                 [class.unread]="notification.unread">
+              <div class="notification-icon" [style.color]="notification.unread ? '#4f46e5' : '#64748b'">
+                <i [class]="notification.icon"></i>
+              </div>
+              <div class="notification-content">
+                <p class="notification-message">{{notification.message}}</p>
+                <span class="notification-time">{{notification.time}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-footer">
+            <a href="#" class="view-all-link">View all notifications</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-menu-wrapper">
+        <button class="user-menu-btn" (click)="toggleUserMenu()">
+          <img src="https://ui-avatars.com/api/?name=John+Doe&background=4f46e5&color=fff"
+               alt="User"
+               class="user-avatar">
+          <div class="user-info">
+            <span class="user-name">John Doe</span>
+            <span class="user-role">Administrator</span>
+          </div>
+          <i class="fas fa-chevron-down dropdown-icon"></i>
+        </button>
+
+        <div class="dropdown-menu user-dropdown" [class.show]="showUserMenu">
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-user"></i>
+            <span>My Profile</span>
+          </a>
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-question-circle"></i>
+            <span>Help & Support</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

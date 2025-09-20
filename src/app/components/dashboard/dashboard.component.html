@@ -1,0 +1,149 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Welcome back! Here's what's happening with your team today.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary">
+        <i class="fas fa-download"></i>
+        <span>Export Report</span>
+      </button>
+      <button class="btn-primary">
+        <i class="fas fa-plus"></i>
+        <span>Add Employee</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-icon" [style.background-color]="stat.color + '20'" [style.color]="stat.color">
+        <i [class]="stat.icon"></i>
+      </div>
+      <div class="stat-content">
+        <span class="stat-label">{{stat.label}}</span>
+        <div class="stat-value-row">
+          <h2 class="stat-value">{{stat.value}}</h2>
+          <span class="stat-change" [class.positive]="stat.trend === 'up'" [class.negative]="stat.trend === 'down'">
+            <i [class]="stat.trend === 'up' ? 'fas fa-arrow-up' : 'fas fa-arrow-down'"></i>
+            {{stat.change}}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card chart-card">
+      <div class="card-header">
+        <h3 class="card-title">Performance Overview</h3>
+        <div class="card-actions">
+          <select class="period-select">
+            <option>Last 6 Months</option>
+            <option>Last Year</option>
+            <option>All Time</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body">
+        <canvas baseChart
+                [datasets]="chartData.datasets"
+                [labels]="chartData.labels"
+                [options]="chartOptions"
+                [type]="'line'"
+                style="height: 300px;">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="card activity-card">
+      <div class="card-header">
+        <h3 class="card-title">Recent Activity</h3>
+        <a href="#" class="view-all-link">View All</a>
+      </div>
+      <div class="card-body">
+        <div class="activity-list">
+          <div class="activity-item" *ngFor="let activity of recentActivities">
+            <div class="activity-icon">
+              <i [class]="activity.icon"></i>
+            </div>
+            <div class="activity-content">
+              <p class="activity-action">{{activity.action}}</p>
+              <div class="activity-meta">
+                <span class="activity-user">{{activity.user}}</span>
+                <span class="separator">•</span>
+                <span class="activity-dept">{{activity.department}}</span>
+              </div>
+            </div>
+            <span class="activity-time">{{activity.time}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <div class="card-header">
+      <h3 class="card-title">Employee Directory</h3>
+      <div class="card-actions">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search employees...">
+        </div>
+        <button class="filter-btn">
+          <i class="fas fa-filter"></i>
+          <span>Filter</span>
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="employee-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Position</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let employee of employees">
+              <td>
+                <div class="employee-cell">
+                  <div class="employee-avatar">{{employee.avatar}}</div>
+                  <div class="employee-info">
+                    <span class="employee-name">{{employee.name}}</span>
+                    <span class="employee-id">{{employee.id}}</span>
+                  </div>
+                </div>
+              </td>
+              <td>{{employee.position}}</td>
+              <td>{{employee.department}}</td>
+              <td>
+                <span class="status-badge" [class.active]="employee.status === 'Active'" [class.leave]="employee.status === 'On Leave'">
+                  {{employee.status}}
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="action-btn">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="action-btn">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="action-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
